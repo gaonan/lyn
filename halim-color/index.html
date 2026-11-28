@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css?v=20261127-palette-r14">
   <link rel="stylesheet" href="../creator-credit.css?v=20261127-palette-r5">
   <link rel="stylesheet" href="keepsake.css?v=20261127-palette-r5">
-  <script type="module" src="poster.js?v=20261127-palette-r5"></script>
+  <script type="module" src="poster.js?v=20261128-r5"></script>
   <script defer src="../visit.js?v=20261128-r2" data-area="palette"></script>
   <script defer src="alignment.js?v=20261128-r3"></script>
   <script defer src="tailoring.js?v=20261127-palette-r16"></script>
@@ -17,7 +17,7 @@
   <script defer src="rating-stats.js?v=20261128-r4"></script>
   <script defer src="rating.js?v=20261128-r2"></script>
   <script defer src="game.js?v=20261128-r4"></script>
-  <script type="module" src="integration.js?v=20261128-r2"></script>
+  <script type="module" src="integration.js?v=20261128-r5"></script>
 </head>
 <body>
   <div id="palette-poster" class="palette-poster" hidden>
@@ -115,8 +115,9 @@
       <p id="status" role="status" class="status"></p>
     </section>
   </main>
-  <dialog id="palette-locked" aria-labelledby="palette-locked-title">
+  <dialog id="palette-locked" aria-labelledby="palette-locked-title" aria-describedby="palette-locked-save-hint">
     <h2 id="palette-locked-title">收齐心心、海报和角色后，即可进入换装彩蛋</h2>
+    <p id="palette-locked-save-hint">如果已经通关，请用当时游玩的浏览器和网址打开。主站和备用站分别保存进度。</p>
     <a class="keepsake-control keepsake-control-primary" href="../">回到游戏</a>
     <div class="creator-credit creator-credit--dialog" aria-hidden="true">By MD_Leah</div>
   </dialog>

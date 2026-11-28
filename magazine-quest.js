@@ -1,7 +1,7 @@
 import { magazineInReach } from './magazines.js?v=20261122-r95';
 import { roleInReach } from './roles.js?v=20261122-r95';
 import { readGardenAchievement, writeGardenAchievement } from './play-save.js?v=20261127-palette-r4';
-import { paletteIsUnlocked, syncPaletteShortcut } from './palette-access.js?v=20261127-palette-r4';
+import { paletteIsUnlocked, syncPaletteShortcut } from './palette-access.js?v=20261128-r5';
 
 const HOLD_MS = 2000;
 const HOLD_KEYS = ['Space', 'Enter'];

@@ -1,4 +1,4 @@
-import { paletteIsUnlocked } from '../palette-access.js?v=20261127-palette-r4';
+import { paletteIsUnlocked } from '../palette-access.js?v=20261128-r5';
 
 const returningFromWall = new URLSearchParams(location.search).get('from-wall') === '1';
 if (paletteIsUnlocked() && !returningFromWall) {

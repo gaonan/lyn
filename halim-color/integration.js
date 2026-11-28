@@ -1,4 +1,4 @@
-import { paletteIsUnlocked, paletteWallQuery } from '../palette-access.js?v=20261127-palette-r4';
+import { paletteIsUnlocked, paletteWallQuery } from '../palette-access.js?v=20261128-r5';
 import { setupKeepsake } from '../keepsake.js?v=20261128-r2';
 import { publishWallMessage } from '../message-wall.js?v=20261127-palette-r6';
 
