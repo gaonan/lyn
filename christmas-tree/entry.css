@@ -1,0 +1,22 @@
+#intro .intro-choices-four {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:min(680px,100%);
+  gap:8px clamp(8px,1.25vw,18px);
+  overflow-y:auto;
+}
+#intro .intro-choices-four .intro-copy { grid-row:1 / span 2; }
+#intro .intro-choices-four .intro-copy:nth-child(n+3) { grid-row:3 / span 2; }
+#intro .intro-choices-four .intro-note { grid-area:5 / 1 / auto / -1; margin-top:0; }
+
+@media (orientation:portrait) and (max-width:560px) {
+  #intro .intro-choices-four .intro-copy { padding:clamp(9px,3vw,16px); }
+  #intro .intro-choices-four .intro-card-heading > p { margin:6px 0 3px; }
+  #intro .intro-choices-four .primary { margin-top:8px; }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #intro .intro-choices-four { width:min(830px,100%); grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #intro .intro-choices-four .intro-copy:nth-child(n+3) { grid-row:1 / span 2; }
+  #intro .intro-choices-four .intro-note { grid-row:3; }
+  #intro .intro-choices-four .intro-card-heading :is(h1,h2) { font-size:clamp(16px,3vw,27px); }
+  #intro .intro-choices-four .intro-card-heading > p { font-size:clamp(11px,1.7vw,14px); }
+}

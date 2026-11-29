@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0807">
+  <title>宁的圣诞树 · 康乃馨 7.0</title>
+  <link rel="stylesheet" href="./tree.css?v=6">
+  <script type="module" src="./tree.js?v=6"></script>
+</head>
+<body>
+  <header><a href="../">← 回到康乃馨</a><span>By MD_Leah</span></header>
+  <main>
+    <section class="intro">
+      <h1>宁的圣诞树</h1>
+      <p id="status" role="status">张掌散开 · 握拳聚拢 · 捏合摘下</p>
+    </section>
+    <section class="stage" id="stage" aria-label="圣诞树。左右键旋转，上下键选挂件，按回车打开。" tabindex="0">
+      <div id="tree"></div>
+      <div class="dedication" id="dedication" aria-hidden="true">
+        <p>本棵圣诞树由 <span class="dedication-count"><span id="wall-total">…</span>条</span> <span class="person-name">刘宇宁</span>粉丝给他的留言</p>
+        <p>和 <span class="dedication-count"><span id="song-total">…</span>首</span> <span class="person-name">刘宇宁</span>粉丝给他唱的歌组成</p>
+        <p>祝宁哥圣诞节快乐！</p>
+        <p id="snapshot-note" hidden>备用站歌曲数为发布时统计</p>
+      </div>
+      <div class="camera-preview" id="camera-preview" hidden>
+        <video id="preview" aria-label="摄像头预览" muted playsinline></video>
+        <canvas id="hand-landmarks" aria-hidden="true"></canvas>
+      </div>
+      <div id="pointer" hidden aria-hidden="true"></div>
+      <div class="actions"><button id="camera">开启手势</button><button id="write">写给宁</button></div>
+      <div class="turns"><button id="left" aria-label="向左转">‹</button><button id="form-tree" aria-pressed="true">聚成树</button><button id="scatter-tree" aria-pressed="false">散成星雪</button><button id="right" aria-label="向右转">›</button></div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title" aria-describedby="detail-gestures">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button type="button" data-close aria-label="关闭挂件">×</button></div>
+    <div id="detail-body"></div>
+    <audio id="detail-audio" controls preload="none" hidden></audio>
+    <p id="detail-feedback" class="quiet" role="status"></p>
+    <div id="heart-guide" class="heart-guide" hidden>
+      <svg viewBox="0 0 80 85" width="57" height="62" aria-hidden="true">
+        <path d="M26 78 31 59c-6-6-10-14-7-21 3-7 9-10 16-10l4-8 10 7 3 10c6 1 8 7 6 12 5 3 5 9 1 13-3 6-9 10-17 11l-3 7" fill="#623923" stroke="#ffd99a" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M31 58c-6-5-6-12 0-19l18-23c4-6 10-4 11 1 1 4-6 13-10 18l-7 11" fill="#704226" stroke="#ffd99a" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M49 45c-2-5-5-8-9-13L29 19c-4-5-2-9 2-10 4-1 8 4 11 8l17 19M51 48l7-5m-6 14 9-5m-8 12 7-4" fill="none" stroke="#ffd99a" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M17 28c-1-4-7-3-7 0 0 4 7 8 7 8s7-4 7-8c0-3-6-4-7 0Z" fill="#ffa0a2"/>
+      </svg>
+      <span>拇指和食指交叉，像捏一颗小心；其余三指轻轻弯曲，停半秒。</span>
+    </div>
+    <p id="detail-gestures" class="gesture-hint"></p>
+  </dialog>
+  <dialog id="note" aria-labelledby="note-title"><form id="note-form"><div class="dialog-head"><h2 id="note-title">写给宁</h2><button type="button" data-close aria-label="关闭留言">×</button></div>
+    <label for="wish">把你的祝福装进一颗金球</label>
+    <textarea id="wish" maxlength="120" rows="4" required></textarea><p class="quiet">试验版留言保存在当前浏览器。</p>
+    <button class="submit">挂到树上</button>
+  </form></dialog>
+</body>
+</html>

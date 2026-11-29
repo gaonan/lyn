@@ -130,7 +130,7 @@
     "halim-color/style.css": "fe178823ed588adcf444b981345f5e024cf95228270ed05c86a0d01fcf71ea95",
     "halim-color/tailoring.js": "0e4801d6ff77a48233020cb728fdf0e3758a2fb893c1c85820edd9fed2c36648",
     "hearts.js": "83f101f185983812124f2b5b41be310a3f2169dd29dbeca13eeb55eeef7fc6e5",
-    "index.html": "b8f8b8052a664e7124aa699345b3f35f0a0ba2963eba5a63e57e27d8b60703dc",
+    "index.html": "0d17ade10813a4d6372f7e892bec6dcfba28c45915e7d809f0d8b58a55c35534",
     "keepsake.js": "4aca97208e0e851d657cf213712bddec3ab9e77d41495ecb2f5f23ac8e438191",
     "magazine-quest.js": "121391f4318715ab1fddbb599bb91dde2373ac13fa192b0925253b83a91a8ff1",
     "magazines.js": "1f1593bb00e1767c3948472e42d8bc17c211e773d71db8c7cb22a145da591985",
@@ -162,6 +162,12 @@
     "vendor/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
     "vendor/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
     "visit.js": "0298f57606b90def462d3fba3b9c2cd12183bc11b7cbeb52d41d2991b3baff6a",
-    "wardrobe.js": "15e1a0f82649f3a4341e8fb309312703608d6421e0d3dd5e78f5ec9bbf9e0e32"
+    "wardrobe.js": "15e1a0f82649f3a4341e8fb309312703608d6421e0d3dd5e78f5ec9bbf9e0e32",
+    "christmas-tree/entry.css": "251b967fdbcea73e3f825a9a1a57a0f52b396f1ba43bc034166447c16000ba29",
+    "christmas-tree/hand.js": "4d5026d34faddfc74b58534ca93d04a9173ee80608a782a5ad0098ddb14247f0",
+    "christmas-tree/index.html": "622bb7794616a49909fba61f26f4282c96b493b8d59382ca6edf5c594581be62",
+    "christmas-tree/pages-audio.json": "b1a29dd2afc179084b1176c44b13555f5b29af69f7ecf9fcc1267e66de1eee6e",
+    "christmas-tree/tree.css": "636e96f28ab7860c6d48a685931c0477a964b7c6a3224aeae89461cf465fc1ff",
+    "christmas-tree/tree.js": "8ab2b314cd41a414b77dfdf7e03c95092d5fe83cb9e2fff1c18448e7826cf073"
   }
 }
