@@ -34,6 +34,7 @@ fittedFigure.width = width;
 fittedFigure.height = height;
 const fittedPainter = fittedFigure.getContext("2d");
 const stage = document.querySelector(".stage");
+const ambient = createStageAmbient(stage);
 const performer = byId("performer");
 const loading = byId("stage-loading");
 const loadingLabel = byId("stage-loading-label");
@@ -688,6 +689,7 @@ function captureFilmStage() {
   const top = feetY - imageHeight * active.feet / height;
   paintStage(painter, shot.width, shot.height, feetY);
   painter.drawImage(canvas, left, top, imageWidth, imageHeight);
+  ambient.paint(painter, shot.width, shot.height);
   return shot;
 }
 
@@ -709,10 +711,11 @@ byId("save").addEventListener("click", async () => {
   const painter = print.getContext("2d");
   const imageWidth = 850, imageHeight = 1275, left = 75, top = 60;
   paintStage(painter, print.width, print.height, top + imageHeight * standingFloor / height);
+  painter.drawImage(canvas, left, top, imageWidth, imageHeight);
+  ambient.paint(painter, print.width, print.height);
   painter.fillStyle = "#fff2e3";
   painter.font = '36px "Microsoft YaHei", sans-serif';
   painter.fillText(selected.name, 45, 65);
-  painter.drawImage(canvas, left, top, imageWidth, imageHeight);
   const filename = selected.name + (comparing ? "-原色" : "-留影") + ".png";
   print.toBlob(blob => {
     if (!blob) return;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17202c">
   <title>给宁换装</title>
-  <link rel="stylesheet" href="style.css?v=20261127-palette-r14">
+  <link rel="stylesheet" href="style.css?v=20261129-ambient-r2">
   <link rel="stylesheet" href="../creator-credit.css?v=20261127-palette-r5">
   <link rel="stylesheet" href="keepsake.css?v=20261127-palette-r5">
   <script type="module" src="poster.js?v=20261128-r5"></script>
@@ -16,7 +16,8 @@
   <script defer src="rating-model.js?v=20261128-r4"></script>
   <script defer src="rating-stats.js?v=20261128-r4"></script>
   <script defer src="rating.js?v=20261128-r2"></script>
-  <script defer src="game.js?v=20261128-r4"></script>
+  <script defer src="ambient-light.js?v=20261129-ambient-r2"></script>
+  <script defer src="game.js?v=20261129-ambient-r1"></script>
   <script type="module" src="integration.js?v=20261128-r5"></script>
 </head>
 <body>
@@ -41,12 +42,25 @@
           <span class="creator-credit" aria-hidden="true">By MD_Leah</span>
           <button id="compare" class="compare-preview" type="button" aria-pressed="false" aria-label="看原色" title="看原色">↺</button>
         </div>
-        <div class="stage-select">
-          <select id="light" aria-label="选择舞台">
-            <option value="carnation">康乃馨 7.0</option>
-            <option value="secret">秘密花园</option>
-            <option value="warm">暖金舞台</option>
-          </select>
+        <div class="stage-tools">
+          <div class="stage-select">
+            <select id="light" aria-label="选择舞台">
+              <option value="carnation">康乃馨 7.0</option>
+              <option value="secret">秘密花园</option>
+              <option value="warm">暖金舞台</option>
+            </select>
+          </div>
+          <div class="ambient-controls">
+            <button type="button" class="ambient-trigger" aria-controls="ambient-panel" aria-expanded="false"><i aria-hidden="true"></i>氛围光</button>
+            <div class="ambient-panel" id="ambient-panel" hidden>
+              <label class="ambient-color">灯光颜色 <input type="color" value="#ffc489"></label>
+              <div class="ambient-level">
+                <label class="ambient-intensity" for="ambient-strength">强度 <output for="ambient-strength">0%</output></label>
+                <input id="ambient-strength" type="range" min="0" max="100" value="0">
+              </div>
+              <button class="ambient-reset" type="button" data-ambient-reset>恢复原灯光</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="performer" id="performer" aria-busy="true">
@@ -54,6 +68,7 @@
         <div class="fabric-glints" id="fabric-glints" aria-hidden="true"></div>
         <div class="angle-fog" id="angle-fog" aria-hidden="true"></div>
       </div>
+      <div class="stage-ambient" aria-hidden="true" hidden></div>
       <div class="stage-loading" id="stage-loading">
         <p id="stage-loading-label" role="status">正在加载…</p>
         <progress id="stage-progress" max="4" value="0" aria-labelledby="stage-loading-label"></progress>
@@ -70,6 +85,8 @@
         </div>
       </div>
     </section>
+
+    <div class="ambient-mobile-slot" hidden></div>
 
     <section class="desk" aria-label="上色工具">
       <div class="editor-section looks-section">
