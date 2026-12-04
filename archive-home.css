@@ -1,0 +1,233 @@
+@font-face {
+  font-family: "Archive Brush";
+  src: local("华康墨字恐怖体 W9"), url("./assets/home-archive/brush.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #fafafa;
+  font-family: "PingFang SC", "Microsoft YaHei", "Heiti SC", SimHei, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  --brush: "Archive Brush", "Kaiti SC", KaiTi, "Songti SC", serif;
+  --columns: minmax(0, 1.38fr) minmax(0, .67fr) minmax(0, .88fr) minmax(0, .64fr) minmax(0, 1.05fr) minmax(0, 4fr);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { color: inherit; font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.archive {
+  max-width: 1840px;
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: clamp(20px, 3.3svh, 52px) clamp(30px, 4.6vw, 86px) clamp(20px, 3.3svh, 50px);
+}
+.archive-title, .garden-entrance, .archive-statement {
+  text-shadow: 1px 1px 1px #961c24a0, 0 0 .16em #7d121779;
+}
+.archive-title {
+  margin: 0 auto clamp(17px, 2.5svh, 34px);
+  font: 400 clamp(24px, min(2.55vw, 4.3svh), 46px) / 1.24 var(--brush);
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: .08em;
+}
+.archive-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(40%, 53svh)) minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 32px);
+  align-items: end;
+}
+.garden-gallery {
+  grid-column: 2;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.03;
+  background: #0b0b0b;
+  margin: 0;
+}
+.garden-gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.garden-gallery img[data-entering] { animation: photo-in 1.4s ease both; }
+@keyframes photo-in { from { opacity: 0; } }
+.garden-entrance {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: clamp(7px, .8vw, 15px);
+  min-height: 44px;
+  text-decoration: none;
+  text-align: right;
+  font: 400 clamp(15px, 1.32vw, 24px) / 1.25 var(--brush);
+  text-wrap: balance;
+}
+.garden-entrance img {
+  flex: none;
+  width: clamp(65px, 7.3vw, 125px);
+  height: auto;
+  aspect-ratio: 1.47;
+  object-fit: cover;
+  object-position: 36% 50%;
+  mask-image: radial-gradient(ellipse at 47% 52%, #000 31%, #000b 49%, transparent 72%);
+  transition: filter .25s ease;
+}
+.garden-entrance:hover img, .garden-entrance:focus-visible img { filter: brightness(1.35); }
+.archive-statement {
+  margin: clamp(28px, 4.1svh, 72px) auto clamp(20px, 3.05svh, 52px);
+  font: 400 clamp(23px, min(2.45vw, 3.25svh), 43px) / 1.32 var(--brush);
+  letter-spacing: .035em;
+  overflow-wrap: break-word;
+}
+.archive-records {
+  --record-height: clamp(62px, min(5.2vw, 8.55svh), 95px);
+  font-size: clamp(18px, min(1.8vw, 2.95svh), 34px);
+}
+.record-header { position: relative; margin-block: 0 .33em; }
+.record-columns, .record {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+  column-gap: clamp(5px, .65vw, 12px);
+  text-align: center;
+}
+.record-columns {
+  font-weight: 750;
+  line-height: 1.23;
+  white-space: nowrap;
+}
+.record-heading { display: none; }
+.motion-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #bfbfbf;
+  cursor: pointer;
+}
+.motion-toggle span {
+  width: 10px;
+  height: 12px;
+  border-inline: 2px solid currentColor;
+}
+.motion-toggle[aria-pressed="true"] span {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid currentColor;
+}
+.motion-toggle:hover { color: #fff; }
+.record-window { overflow: hidden; overflow: clip; }
+.record-window[data-rolling] { height: calc(3 * var(--record-height)); }
+.record-window[data-rolling] .record-list { will-change: transform; }
+.record-list { display: grid; margin: 0; padding: 0; list-style: none; font-size: .89em; }
+.record {
+  min-width: 0;
+  height: var(--record-height);
+  font-weight: 650;
+  line-height: 1.22;
+}
+.record > * { min-width: 0; }
+.record-name, .record-metric { overflow-wrap: anywhere; }
+.record-id, .record-value { font-variant-numeric: tabular-nums; }
+.metric-label { display: none; }
+.record-quote {
+  display: block;
+  max-width: 100%;
+  padding: 2px;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+.record-quote:focus-visible { outline-offset: -2px; }
+.record-quote span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.record-quote:hover span { text-decoration: underline; text-underline-offset: .18em; }
+.record-status { margin: 12px 0; color: #bdbdbd; font-size: 1rem; }
+.record-detail {
+  position: fixed;
+  max-width: min(620px, calc(100% - 32px));
+  max-height: min(82svh, 720px);
+  padding: 26px;
+  background: #111;
+  color: #fafafa;
+  border: 1px solid #555;
+  border-radius: 10px;
+}
+.record-detail::backdrop { background: #000b; }
+.record-detail form { position: absolute; right: 10px; top: 10px; }
+.record-detail h2 { margin: 0 28px 12px 0; font-size: 1.3rem; overflow-wrap: anywhere; }
+.detail-close { background: transparent; border: 0; font-size: 1.65rem; cursor: pointer; }
+.record-detail dl { display: flex; flex-wrap: wrap; gap: 10px 17px; color: #c7c7c7; font-size: .88rem; }
+.record-detail dl div { display: flex; gap: 5px; }
+.record-detail dd { margin: 0; }
+.record-detail p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.65; }
+@media (max-width: 760px) {
+  .archive { padding: clamp(13px, 2.3svh, 26px) clamp(13px, 4vw, 24px) 18px; }
+  .archive-title { margin-bottom: 10px; font-size: clamp(20px, 5.7vw, 30px); letter-spacing: .025em; }
+  .archive-hero { grid-template-columns: minmax(0, 1fr) clamp(64px, 17vw, 100px); gap: 7px; }
+  .garden-gallery { grid-column: 1; }
+  .garden-entrance { justify-self: stretch; flex-direction: column-reverse; gap: 3px; text-align: center; font-size: clamp(13px, 3.5vw, 19px); }
+  .garden-entrance img { width: min(100%, 88px); }
+  .archive-statement {
+    margin: 14px auto 13px;
+    font-size: clamp(15px, 4.15vw, 22px);
+    line-height: 1.38;
+    letter-spacing: .015em;
+  }
+  .archive-records { --record-height: clamp(90px, 24vw, 110px); font-size: 16px; }
+  .record-header { border-bottom: 1px solid #222; padding: 0 0 6px; margin-bottom: 0; }
+  .record-heading { display: block; margin: 0; font-size: clamp(16px, 4.35vw, 22px); line-height: 1.34; }
+  .record-columns { display: none; }
+  .record-list { font-size: 1em; }
+  .record {
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1.3fr) minmax(0, .85fr) minmax(0, 1.38fr);
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: 4px 4px;
+    text-align: left;
+    border-bottom: 1px solid #222;
+    padding-block: 7px;
+  }
+  .record-name { grid-column: 1 / -1; font-size: 1.01rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .record-metric { color: #cdcdcd; font-size: clamp(11px, 3.02vw, 13px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .metric-label { display: inline; margin-inline-end: 3px; color: #a9a9a9; font-weight: 400; }
+  .record-quote { grid-column: 1 / -1; align-self: start; padding: 0; font-size: clamp(14px, 3.95vw, 18px); line-height: 1.28; }
+  .motion-toggle { top: 42%; margin-right: -4px; }
+  .record-detail { padding: 20px; }
+}
+@media (max-width: 400px) and (max-height: 720px) {
+  .archive { padding-top: 14px; }
+  .archive-title { margin-bottom: 10px; }
+  .garden-entrance { min-height: 38px; }
+  .garden-entrance img { width: 59px; }
+  .archive-statement { font-size: 15px; line-height: 1.29; margin: 10px auto 14px; }
+  .archive-records { --record-height: 84px; }
+  .record { padding-block: 5px; gap: 3px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-gallery img[data-entering] { animation: none; }
+  .garden-entrance img { transition: none; }
+}

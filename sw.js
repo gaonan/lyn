@@ -1,7 +1,10 @@
-const CACHE='carnation7-20261128-r5';
+const CACHE='carnation7-archive-home-v5';
 const VERSION='20261122-r95';
 const BARKS='assets/daimi/two-barks.m4a';
 const FILES=[
+  'garden.html','archive-home.css?v=3','archive-home.js?v=4',
+  'assets/home-archive/eye.webp','assets/home-archive/garden-poster.webp','assets/home-archive/records.json','assets/home-archive/brush.woff2',
+  ...Array.from({length:7},(_,i)=>`assets/home-archive/garden-${String(i+1).padStart(2,'0')}.webp`),
   './','index.html','app.js?v=20261128-r5','style.css?v=20261127-palette-r3','creator-credit.css?v=20261127-palette-r5','assets/fonts/noto-serif-sc-film.woff2?v=20261127-palette-r3','visit.js?v=20261128-r2','phonograph-entrance.css?v=20261127-palette-r4','palette-access.js?v=20261128-r5','play-save.js?v=20261127-palette-r4','assets/fonts/noto-serif-sc-home-cards.woff2?v=20261127-palette-r4','assets/carnation-gold.svg','assets/carnation-gold-32.png','assets/carnation-gold-192.png',
   ...[
     'manifest.webmanifest','daimi-feeding.css','assets/lighting/atrium-probes.bin',
@@ -32,8 +35,9 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const bark=url.pathname.endsWith('/'+BARKS)&&url.searchParams.get('v')===VERSION;
     const immutable=url.searchParams.get('v')===VERSION&&/\.(js|mjs|css|webp|woff2|m4a|bin)$/.test(url.pathname);
+    const gardenNavigation=url.pathname===new URL('garden.html',self.registration.scope).pathname;
     const cached=await caches.match(event.request)
-      || (event.request.mode==='navigate' ? await caches.match('./') : undefined);
+      || (event.request.mode==='navigate' ? await caches.match(gardenNavigation ? './garden.html' : './') : undefined);
     if(immutable&&cached){
       const range=event.request.headers.get('range');
       if (range && url.pathname.endsWith('.m4a')) return audioRange(cached, range);
