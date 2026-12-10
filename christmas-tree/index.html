@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0807">
+  <title>宁的圣诞树 · 康乃馨 7.0</title>
+  <link rel="preload" as="image" href="./welcome.webp?v=2" fetchpriority="high">
+  <link rel="stylesheet" href="./tree.css?v=15">
+  <link rel="stylesheet" href="./blind-box.css?v=9">
+  <script type="module" src="./game.js?v=10"></script>
+</head>
+<body>
+<header><a href="../">← 回到康乃馨</a><span class="tree-header-right"><button id="tree-music-toggle" type="button" aria-label="背景音乐《临时角色》" hidden>♫</button><span>By MD_Leah</span></span></header>
+<main>
+  <section class="intro">
+    <h1>宁的圣诞树</h1>
+    <p id="status" role="status">张掌散开 · 握拳聚拢 · 食指停留摘下</p>
+  </section>
+  <section class="stage" id="stage" aria-label="圣诞树。左右键旋转，上下键选挂饰，回车打开，空格聚拢或散开。" tabindex="0">
+    <div id="tree"></div>
+    <aside class="dog-score" aria-label="呆米的服装等级">
+      <strong id="dog-level">Lv.1</strong>
+      <span id="dog-costume"></span>
+      <progress id="dog-progress" value="0" max="100"></progress>
+      <output id="dog-points">0 / 100 分</output>
+    </aside>
+    <div class="camera-preview" id="camera-preview" hidden>
+      <video id="preview" aria-label="摄像头预览" muted playsinline></video>
+      <canvas id="hand-landmarks" aria-hidden="true"></canvas>
+      <button type="button" data-camera-close aria-label="关闭摄像头">×</button>
+    </div>
+    <svg id="target-outline" hidden aria-hidden="true">
+      <polygon class="outline-track"></polygon><polygon class="outline-progress" pathLength="100"></polygon>
+    </svg>
+    <div id="pointer" hidden aria-hidden="true"></div>
+    <div class="actions"><button id="camera">开启手势</button><button id="draw-box">摘一个盲盒</button><button id="show-puzzles">拼图册</button><button id="show-gestures">怎么玩</button></div>
+    <p class="tree-dedication"><span>本棵圣诞树由 <b data-wall-total>3648</b> 条刘宇宁粉丝给他的留言</span><span>和 <b data-song-total>460</b> 首刘宇宁粉丝给他唱的歌组成</span></p>
+  </section>
+</main>
+
+<div class="welcome" id="welcome">
+  <div class="welcome-copy">
+    <p>本棵圣诞树由 <strong id="wall-total" data-wall-total>3648</strong> 条刘宇宁粉丝给他的留言</p>
+    <p>和 <strong id="song-total" data-song-total>460</strong> 首刘宇宁粉丝给他唱的歌组成</p>
+    <p class="blessing-line">祝宁哥圣诞节快乐！</p>
+  </div>
+  <button type="button" class="submit" id="enter-tree" disabled>正在加载圣诞树…</button>
+</div>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="guide-scroll">
+    <div class="guide-heading">
+      <h2 id="guide-title" tabindex="-1" autofocus>摘下你的第一个盲盒</h2>
+      <button type="button" data-close aria-label="关闭玩法引导">×</button>
+    </div>
+    <div class="guide-methods">
+      <section class="guide-method guide-method-tap">
+        <img src="./guide-ornament.webp" width="200" height="200" alt="">
+        <div>
+          <h3>点一下挂饰</h3>
+          <p>点树上的彩球，或按<span>「摘一个盲盒」</span>。左右拖动可以转树。</p>
+        </div>
+      </section>
+      <section class="guide-method guide-method-hand">
+        <img src="./gesture-point.webp" alt="">
+        <div>
+          <h3>食指停 3 秒</h3>
+          <p>点<span>「开启手势」</span>，把食指对准一个挂饰。</p>
+        </div>
+      </section>
+    </div>
+    <div class="guide-reward">
+      <img src="./dog-2.webp" alt="穿针织毛衣的呆米">
+      <p><strong>每攒 100 分，呆米解锁一套新衣服。</strong></p>
+    </div>
+    <table class="guide-points">
+      <caption>七种彩蛋怎么得分</caption>
+      <thead><tr><th scope="col">彩蛋</th><th scope="col">基础分</th><th scope="col">加分</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">留言小纸条</th><td>5</td><td>—</td></tr>
+        <tr><th scope="row">听同担唱歌猜歌名</th><td>5</td><td>猜对 +25</td></tr>
+        <tr><th scope="row">照片拼图</th><td>5</td><td>拼成一张 +50</td></tr>
+        <tr><th scope="row">来根肠</th><td>0</td><td>每段 +1</td></tr>
+        <tr><th scope="row">十秒比心</th><td>0</td><td>每颗心 +1</td></tr>
+        <tr><th scope="row">女明星找机位</th><td>0</td><td>零失误 +100</td></tr>
+        <tr><th scope="row">给宁留言</th><td>5</td><td>成功留言 +25</td></tr>
+      </tbody>
+    </table>
+    <details class="guide-more">
+      <summary>查看更多手势</summary>
+      <ul class="gesture-cards" id="intro-gestures">
+        <li data-gesture="palm"><img src="./gesture-palm.webp" alt=""><span>张开手掌</span><strong>散开星光</strong></li>
+        <li data-gesture="fist"><img src="./gesture-fist.webp" alt=""><span>握拳</span><strong>关盲盒、聚成树</strong></li>
+        <li data-gesture="rotate"><img src="./gesture-rotate.webp" alt=""><span>平放两指左右动</span><strong>转动视角</strong></li>
+      </ul>
+      <p class="quiet">猜歌时，食指停在答案上就能选中。</p>
+    </details>
+  </div>
+  <div class="guide-actions">
+    <button type="button" data-close>先逛逛</button>
+    <button type="button" id="guide-draw">摘一个盲盒</button>
+  </div>
+</dialog>
+
+<dialog id="prize" aria-labelledby="prize-title" aria-describedby="prize-gestures">
+  <div class="prize-heading">
+    <span id="prize-rank" hidden></span>
+    <h2 id="prize-title"></h2>
+    <div id="prize-badges" class="prize-badges" hidden>
+      <span id="prize-base"></span><span id="prize-bonus" hidden></span>
+    </div>
+  </div>
+  <audio id="prize-audio" preload="metadata" hidden></audio>
+  <div id="prize-content"></div>
+  <p id="prize-feedback" class="quiet" role="status"></p>
+  <p id="prize-notice" class="prize-notice" role="status" hidden></p>
+  <footer class="prize-footer">
+    <p id="prize-gestures" class="quiet">握拳关闭</p>
+    <button type="button" data-close aria-label="关闭盲盒">×</button>
+  </footer>
+  <span id="answer-pointer" hidden aria-hidden="true"></span>
+</dialog>
+<div id="dog-upgrade" hidden aria-live="polite"><strong>呆米升级新皮肤！</strong><img alt=""></div>
+<audio id="upgrade-barks" src="../assets/daimi/two-barks.m4a" preload="auto" hidden></audio>
+<audio id="tree-music" src="./temporary-role.m4a" preload="none" loop hidden></audio>
+<div id="light-tip" popover="manual" role="status">为更好识别手势<br>建议在光线充足的环境下玩</div>
+</body>
+</html>

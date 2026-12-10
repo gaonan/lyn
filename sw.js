@@ -1,4 +1,4 @@
-const CACHE='carnation7-archive-home-v6';
+const CACHE='carnation7-christmas-20261210-r1';
 const VERSION='20261122-r95';
 const BARKS='assets/daimi/two-barks.m4a';
 const FILES=[

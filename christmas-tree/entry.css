@@ -1,0 +1,68 @@
+@font-face {
+  font-family:"Christmas Home Cards";
+  src:url("./home-card-serif.woff2") format("woff2");
+  font-weight:600 900;
+  font-display:swap;
+}
+
+#intro:has(.intro-choices-four) { justify-content:center; }
+#intro .intro-choices-four {
+  --entry-button-width:clamp(110px,30vw,148px);
+  --entry-button-height:44px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr)) auto;
+  width:min(740px,100%);
+  gap:clamp(7px,1.25vw,16px);
+  overflow-y:auto;
+}
+#intro .intro-choices-four .intro-copy {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  grid-row:auto;
+  overflow:visible;
+}
+#intro .intro-choices-four .intro-card-heading :is(h1,h2) {
+  font-family:"Christmas Home Cards","Home Card Serif","Songti SC",serif;
+  font-size:clamp(18px,4.7vw,35px);
+  font-weight:750;
+  font-synthesis:none;
+  letter-spacing:.015em;
+}
+#intro .intro-choices-four .intro-card-heading > p { margin:6px 0 8px; }
+#intro .intro-choices-four .intro-card-action > :is(#enter,.intro-phonograph-link) {
+  align-items:center;
+  width:var(--entry-button-width);
+  max-width:100%;
+  height:var(--entry-button-height);
+  min-height:var(--entry-button-height);
+  margin-top:6px;
+  padding-inline:11px;
+  justify-content:space-between;
+  gap:4px;
+}
+#intro .intro-choices-four #enter:not([hidden]) { display:inline-flex; }
+#intro .intro-choices-four .intro-note { grid-row:auto; grid-column:1/-1; margin-top:0; }
+@media (orientation:portrait) {
+  #intro:has(.intro-choices-four) .intro-backdrop img {
+    height:auto;
+    object-fit:contain;
+    object-position:center top;
+    transform:translateY(min(0px,calc(100svh - 350px - 106vw)));
+  }
+  #intro .intro-choices-four .intro-copy { padding:clamp(9px,3vw,16px); }
+  #intro .intro-choices-four .intro-card-heading > p { margin:5px 0 5px; }
+}
+@media (orientation:landscape) and (min-width:960px), (orientation:landscape) and (max-height:550px) {
+  #intro .intro-choices-four {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:auto auto;
+    width:min(1160px,100%);
+  }
+  #intro .intro-choices-four .intro-card-heading :is(h1,h2) { font-size:clamp(17px,2.4vw,35px); }
+  #intro .intro-choices-four .intro-card-heading > p { font-size:clamp(11px,1.35vw,18px); }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #intro .intro-choices-four .intro-copy { padding:9px clamp(5px,1.6vw,18px); }
+  #intro .intro-choices-four .intro-card-action > :is(#enter,.intro-phonograph-link) { padding-inline:7px; }
+}

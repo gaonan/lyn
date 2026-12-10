@@ -36,7 +36,7 @@ const PALETTE_LINES = ['祝福你千帆过尽', '还是少年模样'];
 const FILM_FONT = '"Noto Serif SC Film", "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", serif';
 const FILM_SCALE = 2;
 
-function createFilmCanvas() {
+export function createFilmCanvas() {
   const out = document.createElement('canvas');
   out.width = 1600 * FILM_SCALE;
   out.height = 1220 * FILM_SCALE;
@@ -176,7 +176,7 @@ function paintPaletteTitle(ctx, x, y, width, height, lettering) {
   ctx.restore();
 }
 
-function paintFilmPhoto(out, render, { album, text, recordNumber, angle, filmTitle, palette, lettering }) {
+export function paintFilmPhoto(out, render, { album, text, recordNumber, angle, filmTitle, palette, lettering }) {
   const ctx = out.getContext('2d');
   const width = out.width / FILM_SCALE, height = out.height / FILM_SCALE;
   const x = 48, y = 54, right = width - x;
