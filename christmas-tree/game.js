@@ -29,6 +29,7 @@ const prizeGestures=$("#prize-gestures"), songAudio=$("#prize-audio"), answerPoi
 const prizeRank=$("#prize-rank"), prizeBase=$("#prize-base"), prizeBonus=$("#prize-bonus");
 const prizeBadges=$("#prize-badges"), prizeNotice=$("#prize-notice");
 const fistHold=350, answerHold=500, sausageStartHold=2000;
+const fistDelayByBox={wish:2600,puzzle:2600,camera:8000,sausage:8000};
 const archiveRoot=location.hostname==="gaonan.github.io" ? "https://lyn.lipopo.org" : "";
 const stageHost=location.hostname==="velvet-7k2m.lipopo.org";
 const wall=archiveRoot+"/api/wall-messages", voice=archiveRoot+"/api/voice/";
@@ -327,7 +328,7 @@ function openPrize(box){
   prizeBonus.textContent=box.bonus??"";
   prizeBonus.hidden=!box.bonus;
   prizeBonus.removeAttribute("data-earned");
-  const closeDelay=box.type==="camera" || box.type==="sausage" ? 8000 : 6000;
+  const closeDelay=fistDelayByBox[box.type]??6000;
   active.fistReadyAt=performance.now()+closeDelay;
   prizeGestures.textContent="";
   active.fistReadyTimer=setTimeout(()=>{

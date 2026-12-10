@@ -1,5 +1,5 @@
 {
-  "build": "20261210-r2",
+  "build": "20261210-r3",
   "files": {
     "app.js": "90924b39be03be9f90b742218199fcd8b7d94276dfcd209d11f97844874adbe4",
     "app.js.LEGAL.txt": "e0e6a5cbc15401c7e1968a0840a230e8c294aa1b605e2111d38750d6a9f7b58a",
@@ -105,7 +105,7 @@
     "christmas-tree/dog-9.webp": "e5cac20b68b41bd5fa9eb4a808d4730cb815d904bf1f7d80f71078c54a90a649",
     "christmas-tree/entry.css": "76465ffb0729f0bb82b74ee24fd3cca756447929d7c642bb598a208b1babf8b4",
     "christmas-tree/film-column-serif.woff2": "cdae090c4e1e1e51efed4de93012d815a442b5a3fa04b9a4c2ede69dfafadd1f",
-    "christmas-tree/game.js": "b6389e5c8a5760493af86cda4e3e2b331c6845200a28cffff857f830c3810cba",
+    "christmas-tree/game.js": "d785133e9e2ad6ea658bd6da5eab48e92e025476125d1ed61d66f762700d9700",
     "christmas-tree/gesture-fist.webp": "b202b6e3a64a1357a4821e8f1032d0c54e32aa1af67751f87aecc843a473e777",
     "christmas-tree/gesture-palm.webp": "6ddf26b7f4b4639139d5c9cf34b75c75f2811652a9b40fefaf60f98f44e9292a",
     "christmas-tree/gesture-point.webp": "dfd76474336332a0c8803d2c820f4a798c63873c34b3cbf499f34bed58576e3b",
@@ -121,7 +121,7 @@
     "christmas-tree/heart-photo-5.webp": "c8b29c33446fb6529f3f3f1bf11406e004afb7fd1dcb4e722ee73a39eed0d245",
     "christmas-tree/heart-photo-6.webp": "e658934db01b9c37b5ff47400f5bd062a027d88bdb17f280da5f369743563ef8",
     "christmas-tree/home-card-serif.woff2": "61c0988846c271288889da079eb7c14a87981470cce2b1335a45ab16a13b12b5",
-    "christmas-tree/index.html": "6ada6d220dc60e50268c4632e52ef7fc3cab447485a1b257d3f7939f43fa9343",
+    "christmas-tree/index.html": "7e7ac2b406e1220214b2c769eaff053b79e87b15635a985f4fc35bff0f3ead01",
     "christmas-tree/paper.webp": "ab91b6a9eaf9762cc66def03fc1f803ce5365f7a5809b8e05b7288e7997aeeca",
     "christmas-tree/public-voice.js": "dce5feff760769db6ae323319a02f54c88f65efadf4679a84afb76a71870a6b6",
     "christmas-tree/puzzle-1.webp": "5e106533a34be93c9cf735b3369abab2befc5a8f14120f90d4abc42dceab0af6",
@@ -206,7 +206,7 @@
     "halim-color/style.css": "fe178823ed588adcf444b981345f5e024cf95228270ed05c86a0d01fcf71ea95",
     "halim-color/tailoring.js": "0e4801d6ff77a48233020cb728fdf0e3758a2fb893c1c85820edd9fed2c36648",
     "hearts.js": "83f101f185983812124f2b5b41be310a3f2169dd29dbeca13eeb55eeef7fc6e5",
-    "index.html": "5f3dd1992021692290e318552929d5f0ddb83ef5029ea7de1f611be6dba66800",
+    "index.html": "64bd21e1f0a55baa1790b1b582fda0ceb0548b89287dd6b54b5fd192b81e13a4",
     "keepsake.js": "eba9b602dae4f8ba21b9c0924a94715a5c95ebad0120e5687eb0b00919598357",
     "magazine-quest.js": "121391f4318715ab1fddbb599bb91dde2373ac13fa192b0925253b83a91a8ff1",
     "magazines.js": "1f1593bb00e1767c3948472e42d8bc17c211e773d71db8c7cb22a145da591985",
