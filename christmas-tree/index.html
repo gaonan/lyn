@@ -7,8 +7,8 @@
   <title>宁的圣诞树 · 康乃馨 7.0</title>
   <link rel="preload" as="image" href="./welcome.webp?v=2" fetchpriority="high">
   <link rel="stylesheet" href="./tree.css?v=15">
-  <link rel="stylesheet" href="./blind-box.css?v=9">
-  <script type="module" src="./game.js?v=10"></script>
+  <link rel="stylesheet" href="./blind-box.css?v=10">
+  <script type="module" src="./game.js?v=11"></script>
 </head>
 <body>
 <header><a href="../">← 回到康乃馨</a><span class="tree-header-right"><button id="tree-music-toggle" type="button" aria-label="背景音乐《临时角色》" hidden>♫</button><span>By MD_Leah</span></span></header>
@@ -34,7 +34,10 @@
       <polygon class="outline-track"></polygon><polygon class="outline-progress" pathLength="100"></polygon>
     </svg>
     <div id="pointer" hidden aria-hidden="true"></div>
-    <div class="actions"><button id="camera">开启手势</button><button id="draw-box">摘一个盲盒</button><button id="show-puzzles">拼图册</button><button id="show-gestures">怎么玩</button></div>
+    <div class="actions">
+      <span id="camera-start-hint" role="status" hidden>点击「开启手势」开始游戏</span>
+      <button id="camera">开启手势</button><button id="draw-box">摘一个盲盒</button><button id="show-puzzles">拼图册</button><button id="show-gestures">怎么玩</button>
+    </div>
     <p class="tree-dedication"><span>本棵圣诞树由 <b data-wall-total>3648</b> 条刘宇宁粉丝给他的留言</span><span>和 <b data-song-total>460</b> 首刘宇宁粉丝给他唱的歌组成</span></p>
   </section>
 </main>

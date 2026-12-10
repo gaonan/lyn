@@ -1,14 +1,22 @@
 const duration=15000;
 const edge=.13;
 
-export function playSausageChallenge({content,signal,settle}){
+export function playSausageChallenge({content,signal,settle,onStart}){
   const area=document.createElement("div");
   area.className="challenge slicing-game";
-  area.innerHTML='<p>食指快速划过烤肠，从上往下或从下往上切。也可以直接在屏幕上划。</p><div class="slicing-clock"><span>15.0 秒</span><span>0 段</span></div><div class="slicing-board" tabindex="0" aria-label="切烤肠。可用食指划、触屏划，或按空格切段"><div class="slicing-sausage"></div><i class="slicing-slash" hidden></i><i class="slicing-tip" hidden></i></div><button class="submit" type="button">开始</button>';
+  area.innerHTML=`
+    <p>用食指从上往下或从下往上划过烤肠，也可以直接在屏幕上划。不要划得太快哦。</p>
+    <div class="slicing-clock"><span>15.0 秒</span><span>0 段</span></div>
+    <div class="slicing-board" tabindex="0" aria-label="切烤肠。可用食指划、触屏划，或按空格切段">
+      <div class="slicing-sausage"></div><i class="slicing-slash" hidden></i><i class="slicing-tip" hidden></i>
+    </div>
+    <p class="slicing-start-hint">食指对准「开始」停留 2 秒，等光圈走满就开局。</p>
+    <button class="submit" type="button">开始</button>`;
   content.replaceChildren(area);
   const board=area.querySelector(".slicing-board"), sausage=area.querySelector(".slicing-sausage");
   const slash=area.querySelector(".slicing-slash"), start=area.querySelector("button");
   const tip=area.querySelector(".slicing-tip");
+  const startHint=area.querySelector(".slicing-start-hint");
   const [time,count]=area.querySelectorAll(".slicing-clock span");
   const cuts=[];
   let deadline=0, frame, origin, pointer, finished=false, slashAnimation;
@@ -68,6 +76,8 @@ export function playSausageChallenge({content,signal,settle}){
   start.onclick=()=>{
     deadline=performance.now()+duration;
     start.hidden=true;
+    startHint.hidden=true;
+    onStart();
     board.focus();
     frame=requestAnimationFrame(tick);
   };
@@ -94,7 +104,7 @@ export function playSausageChallenge({content,signal,settle}){
   };
   signal.addEventListener("abort",()=>{cancelAnimationFrame(frame);slashAnimation?.cancel();},{once:true});
   render();
-  return {hand(data){
+  return {startButton:start,hand(data){
     if(pointer!==undefined) return;
     if(data?.rawPose==="point") move(data.x*innerWidth,data.y*innerHeight,true);
     else{origin=undefined;tip.hidden=true;}

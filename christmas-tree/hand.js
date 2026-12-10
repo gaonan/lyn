@@ -141,14 +141,17 @@ export function connectHand(button, preview, status, onHand, onLowLight) {
           // Crossed fingertips can touch the side of a finger without the two tips touching.
           const crossGap=Math.min(segmentDistance(thumb,hand[6],tip,aspect),
             segmentDistance(tip,hand[3],thumb,aspect))/scale;
+          const tipFromPalm=distance(tip,palm)/scale;
           let pose;
           if (extended===4 && gap>.6) pose="open";
           else if (extended===0 && palmGap<.69 && gap>.42 && thumbUp) pose="thumb-up";
           else if (horizontalTwo) pose="rotate";
           else if (curledOthers && palmGap<1.13 && gap<.95 && crossGap<.39 &&
-                   distance(tip,palm)>.49*scale) pose="finger-heart";
+                   tipFromPalm>.49) pose="finger-heart";
           else if (extended===0 && palmGap<.61) pose="fist";
           else if (extended===1 && extendedFingers[0]===8) pose="point";
+          const heartCandidate=(pose===undefined || pose==="point") && curledOthers &&
+            palmGap<1.25 && gap<1.04 && crossGap<.54 && tipFromPalm>.43;
           poseFrames=pose===lastPose ? poseFrames+1 : 1;
           lastPose=pose;
 
@@ -168,7 +171,7 @@ export function connectHand(button, preview, status, onHand, onLowLight) {
           position=position ? {x:position.x+(x-position.x)*follow,y:position.y+(y-position.y)*follow} : {x,y};
           const stablePose=poseFrames>=(pose==="finger-heart" ? 2 : 3) ? pose : undefined;
           checkLight(time,Boolean(stablePose || pinched));
-          onHand({...position,pinched,fist:pose==="fist",rawPose:pose,rotationX:1-(palm.x+wrist.x)/2,
+          onHand({...position,pinched,fist:pose==="fist",rawPose:pose,heartCandidate,rotationX:1-(palm.x+wrist.x)/2,
             stablePose,
             pose:poseFrames===4 ? pose : undefined});
         }

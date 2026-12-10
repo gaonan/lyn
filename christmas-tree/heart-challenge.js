@@ -101,19 +101,34 @@ function heartBurst(layer,signal){
 export function playHeartChallenge({content,signal,settle,photoUrl}){
   const panel=document.createElement("div");
   panel.className="challenge";
-  panel.innerHTML='<div class="heart-portrait"><img alt="刘宇宁"><div class="heart-effects" aria-hidden="true"></div><strong class="heart-countdown" role="status">3</strong></div><strong class="heart-count">10 秒 · 0 颗心</strong><progress max="10" value="10" aria-label="比心剩余时间"></progress><button type="button" disabled>♡ 比心</button>';
+  panel.innerHTML=`
+    <div class="heart-portrait">
+      <img alt="刘宇宁"><div class="heart-effects" aria-hidden="true"></div>
+      <div class="heart-how-to">
+        <img src="./gesture-heart.webp" alt="戴手套的拇指与食指交叉示范">
+        <div><strong>怎么比心</strong><p>拇指和食指在指尖交叉，其余手指收拢。松开再比，就能再得一分。</p>
+          <button type="button" class="heart-how-to-start">开始比心</button>
+        </div>
+      </div>
+      <strong class="heart-countdown" role="status" hidden>3</strong>
+    </div>
+    <strong class="heart-count">10 秒 · 0 颗心</strong>
+    <progress max="10" value="10" aria-label="比心剩余时间"></progress>
+    <button type="button" class="heart-tap" disabled>♡ 比心</button>`;
   content.replaceChildren(panel);
-  const photo=panel.querySelector("img"), countdown=panel.querySelector(".heart-countdown");
+  const photo=panel.querySelector(".heart-portrait > img"), countdown=panel.querySelector(".heart-countdown");
+  const guide=panel.querySelector(".heart-how-to"), start=panel.querySelector(".heart-how-to-start");
   const count=panel.querySelector(".heart-count"), meter=panel.querySelector("progress");
-  const button=panel.querySelector("button");
+  const button=panel.querySelector(".heart-tap");
   const emitHeart=heartBurst(panel.querySelector(".heart-effects"),signal);
-  let started, frame, total=0, latched=false, neutralFrames=0;
-  const countdownTime=3000, duration=10000;
+  let started, frame, introTimer, total=0, latched=false, neutralFrames=0, heartFrames=0;
+  const introTime=3600, countdownTime=3000, duration=10000;
   const addHeart=()=>{
     const elapsed=performance.now()-started;
-    if(!started || elapsed<countdownTime || elapsed>=countdownTime+duration || signal.aborted) return;
+    if(!started || elapsed<countdownTime || elapsed>=countdownTime+duration || signal.aborted) return false;
     total++;
     emitHeart();
+    return true;
   };
   const tick=now=>{
     if(signal.aborted) return;
@@ -136,23 +151,34 @@ export function playHeartChallenge({content,signal,settle,photoUrl}){
   };
   button.onclick=addHeart;
   photo.src=photoUrl;
-  photo.decode().catch(()=>{}).then(()=>{
+  const photoReady=photo.decode().catch(()=>{});
+  start.onclick=async()=>{
+    if(start.disabled) return;
+    start.disabled=true;
+    clearTimeout(introTimer);
+    await photoReady;
     if(signal.aborted) return;
+    guide.hidden=true;
+    countdown.hidden=false;
     started=performance.now();
     frame=requestAnimationFrame(tick);
-  });
-  signal.addEventListener("abort",()=>cancelAnimationFrame(frame),{once:true});
+  };
+  introTimer=setTimeout(()=>start.click(),introTime);
+  signal.addEventListener("abort",()=>{
+    clearTimeout(introTimer);
+    cancelAnimationFrame(frame);
+  },{once:true});
 
   return data=>{
-    if(data?.rawPose!=="finger-heart"){
+    const exact=data?.rawPose==="finger-heart";
+    if(!exact && !data?.heartCandidate){
+      heartFrames=0;
       if(++neutralFrames>=2) latched=false;
       return;
     }
     neutralFrames=0;
-    if(!latched && data.stablePose==="finger-heart"){
-      latched=true;
-      addHeart();
-    }
+    heartFrames++;
+    if(!latched && (exact || heartFrames>=2) && addHeart()) latched=true;
   };
 }
 

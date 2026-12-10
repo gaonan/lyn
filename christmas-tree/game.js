@@ -1,17 +1,18 @@
-import {connectHand} from "./hand.js?v=13";
+import {connectHand} from "./hand.js?v=14";
 import {createFilmCanvas,keepsakeText,paintFilmPhoto,shareImage} from "../keepsake.js?v=20261210-r1";
 import {createRecordClaim,formatRecordNumber} from "../record-claim.js?v=20261127-palette";
 import {createTree} from "./scene.js?v=4";
 import {puzzlePicture} from "./puzzle-shapes.js?v=2";
-import {playHeartChallenge} from "./heart-challenge.js";
+import {playHeartChallenge} from "./heart-challenge.js?v=2";
 import {playCameraChallenge} from "./camera-challenge.js?v=2";
-import {playSausageChallenge} from "./sausage-challenge.js";
+import {playSausageChallenge} from "./sausage-challenge.js?v=2";
 import {publicVoiceJson} from "./public-voice.js?v=20261210-voice-bridge";
 
 const $=selector=>document.querySelector(selector);
 const stage=$("#stage"), welcome=$("#welcome"), guide=$("#guide"), prize=$("#prize");
 const guideSeenKey="carnation7-christmas-guide-seen-v2";
 const content=$("#prize-content"), title=$("#prize-title"), feedback=$("#prize-feedback");
+const cameraStartHint=$("#camera-start-hint");
 const preview=$("#camera-preview");
 const previewVideo=preview.querySelector("video");
 const pointsPerLevel=100;
@@ -27,7 +28,7 @@ function dockPreview(){
 const prizeGestures=$("#prize-gestures"), songAudio=$("#prize-audio"), answerPointer=$("#answer-pointer");
 const prizeRank=$("#prize-rank"), prizeBase=$("#prize-base"), prizeBonus=$("#prize-bonus");
 const prizeBadges=$("#prize-badges"), prizeNotice=$("#prize-notice");
-const fistHold=350, answerHold=500;
+const fistHold=350, answerHold=500, sausageStartHold=2000;
 const archiveRoot=location.hostname==="gaonan.github.io" ? "https://lyn.lipopo.org" : "";
 const stageHost=location.hostname==="velvet-7k2m.lipopo.org";
 const wall=archiveRoot+"/api/wall-messages", voice=archiveRoot+"/api/voice/";
@@ -298,7 +299,7 @@ function drawBox(){
 function release(active){
   active.controller.abort();
   if(active.type==="song") resetSongPlayer(active);
-  resetAnswerAim(active);
+  resetButtonAim(active);
   cancelAnimationFrame(active.frame);
   clearTimeout(active.noticeTimer);
   clearTimeout(active.fistReadyTimer);
@@ -312,6 +313,7 @@ function openPrize(box){
   if(prize.open || !welcome.hidden || guide.open) return;
   if(round) release(round);
   const active=round={...box,controller:new AbortController()};
+  if(box.rank) cameraStartHint.hidden=true;
   if(box.type==="song") syncMusic();
   content.replaceChildren();
   feedback.textContent="";
@@ -327,7 +329,7 @@ function openPrize(box){
   prizeBonus.removeAttribute("data-earned");
   const closeDelay=box.type==="camera" || box.type==="sausage" ? 8000 : 6000;
   active.fistReadyAt=performance.now()+closeDelay;
-  prizeGestures.textContent="可点 × 关闭";
+  prizeGestures.textContent="";
   active.fistReadyTimer=setTimeout(()=>{
     if(round===active && prize.open) prizeGestures.textContent="握拳关闭";
   },closeDelay);
@@ -416,7 +418,7 @@ async function showWish(active){
     if(!message) throw Error("No public messages");
     const ornament=node("figure",null,"paper-reveal");
     const ink=node("div",null,"paper-ink");
-    const number=message.number ? formatRecordNumber(message.number) : "留言 ID · "+message.id;
+    const number=message.number ? formatRecordNumber(message.number) : "本站第"+message.id+"号留言";
     const words=node("p",message.text);
     words.tabIndex=0;
     ink.append(words,node("strong",message.sample ? "测试纸条 · "+number : number));
@@ -480,9 +482,9 @@ async function pickRecording(id,count,signal,early){
   }
 }
 
-function resetAnswerAim(active){
-  active.aimedAnswer?.removeAttribute("data-aimed");
-  active.aimedAnswer=undefined;
+function resetButtonAim(active){
+  active.aimedButton?.removeAttribute("data-aimed");
+  active.aimedButton=undefined;
   answerPointer.hidden=true;
 }
 
@@ -513,19 +515,19 @@ function playSong(active){
   }).finally(()=>{active.startingClip=false;});
 }
 
-function aimAtAnswer(active,data,options){
-  if(active.settled || !options.isConnected || data?.rawPose!=="point"){
-    resetAnswerAim(active);
+function aimAtButton(active,data,scope,hold=answerHold){
+  if(active.settled || !scope.isConnected || data?.rawPose!=="point"){
+    resetButtonAim(active);
     return;
   }
   const x=data.x*innerWidth, y=data.y*innerHeight;
   const button=document.elementFromPoint(x,y)?.closest("button:enabled");
-  const target=options.contains(button) ? button : undefined;
+  const target=scope.contains(button) ? button : undefined;
   const now=performance.now();
-  if(target!==active.aimedAnswer){
-    resetAnswerAim(active);
+  if(target!==active.aimedButton){
+    resetButtonAim(active);
     if(target){
-      active.aimedAnswer=target;
+      active.aimedButton=target;
       active.aimedAt=now;
       target.setAttribute("data-aimed","");
     }
@@ -533,17 +535,17 @@ function aimAtAnswer(active,data,options){
   answerPointer.hidden=false;
   answerPointer.style.left=x+"px";
   answerPointer.style.top=y+"px";
-  const progress=target ? Math.min(1,(now-active.aimedAt)/answerHold) : 0;
+  const progress=target ? Math.min(1,(now-active.aimedAt)/hold) : 0;
   answerPointer.style.setProperty("--answer-progress",progress*100+"%");
   if(progress===1){
-    resetAnswerAim(active);
+    resetButtonAim(active);
     target.click();
   }
 }
 
 async function showSong(active){
   let options;
-  active.hand=data=>{if(options) aimAtAnswer(active,data,options);};
+  active.hand=data=>{if(options) aimAtButton(active,data,options);};
   content.replaceChildren(node("p","正在找一段同担唱过的歌…","quiet"));
   try{
     const [counts,catalog]=await Promise.all([getCounts(),getCatalog()]);
@@ -589,7 +591,7 @@ async function showSong(active){
       }
       for(const option of options.children) option.disabled=true;
       abandon.disabled=true;
-      resetAnswerAim(active);
+      resetButtonAim(active);
     }
     for(const song of choices){
       const choice=button(song,()=>{
@@ -638,7 +640,7 @@ async function showSong(active){
     songAudio.ontimeupdate=updateClip;
     songAudio.onerror=()=>{
       resetSongPlayer(active);
-      resetAnswerAim(active);
+      resetButtonAim(active);
       retry(active,"这段录音暂时无法播放。",showSong);
     };
     content.replaceChildren(label,clipControls,node("p","食指停在答案上选择","song-gesture quiet"),options);
@@ -755,8 +757,12 @@ function assemblePuzzle(index){
 
 function showSausage(active){
   const challenge=playSausageChallenge({content,signal:active.controller.signal,
+    onStart:()=>resetButtonAim(active),
     settle:(points,message)=>award(active,points,message)});
-  active.hand=challenge.hand;
+  active.hand=data=>{
+    if(challenge.startButton.hidden) challenge.hand(data);
+    else aimAtButton(active,data,challenge.startButton,sausageStartHold);
+  };
   active.onClose=challenge.close;
 }
 
@@ -865,13 +871,18 @@ function showWrite(active){
       image.src=active.imageUrl;
       image.alt="唱片留影 "+number;
       const actions=node("div",null,"record-actions");
-      const download=node("a","下载原图");
+      const download=node("a","下载原图","submit");
       download.href=active.imageUrl;
       download.download=file.name;
-      actions.append(node("strong",number),download);
-      if(typeof navigator.canShare==="function" && navigator.canShare({files:[file]})){
-        actions.append(button("分享",()=>shareImage(file,"宁的圣诞树").catch(()=>{})));
-      }
+      const share=button("分享留影",async()=>{
+        const result=await shareImage(file,"宁的圣诞树");
+        if(result==="unavailable" && round===active && prize.open){
+          download.click();
+          feedback.textContent="已开始下载留影，保存后可以分享。";
+        }
+      });
+      share.classList.add("submit");
+      actions.append(node("strong",number),download,share);
       content.replaceChildren(image,actions);
       award(active,25,"留言已送出。");
       refreshTotals();
@@ -918,6 +929,7 @@ guide.addEventListener("close",()=>{
 enterTree.onclick=()=>{
   primeAudio();
   welcome.hidden=true;
+  cameraStartHint.hidden=false;
   syncMusic();
   drawBoxButton.focus();
   if(!hasSeenGuide()) showGuide();
@@ -1004,7 +1016,10 @@ function primeAudio(){
   songAudio.src="data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
   songAudio.play().then(()=>{audioPrimed=true;},()=>{});
 }
-cameraButton.addEventListener("click",primeAudio);
+cameraButton.addEventListener("click",()=>{
+  cameraStartHint.hidden=true;
+  primeAudio();
+});
 drawBoxButton.addEventListener("click",primeAudio);
 const lightTip=$("#light-tip");
 function showLightTip(){
