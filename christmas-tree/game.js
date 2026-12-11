@@ -1,7 +1,7 @@
-import {connectHand} from "./hand.js?v=14";
+import {connectHand,prepareHandTracking} from "./hand.js?v=15";
 import {createFilmCanvas,keepsakeText,paintFilmPhoto,shareImage} from "../keepsake.js?v=20261210-r1";
 import {createRecordClaim,formatRecordNumber} from "../record-claim.js?v=20261127-palette";
-import {createTree} from "./scene.js?v=4";
+import {createTree} from "./scene.js?v=5";
 import {puzzlePicture} from "./puzzle-shapes.js?v=2";
 import {playHeartChallenge} from "./heart-challenge.js?v=2";
 import {playCameraChallenge} from "./camera-challenge.js?v=2";
@@ -342,7 +342,7 @@ function openPrize(box){
 }
 
 function openOrnament(item){
-  if(!item) return;
+  if(!item || prize.open || !welcome.hidden || guide.open) return;
   const active=openPrize(item.kind==="photo" ? {type:"photo",title:"相框 "+item.number} : drawBox());
   if(!active) return;
   if(item.kind==="photo"){
@@ -898,10 +898,12 @@ function showWrite(active){
 
 const enterTree=$("#enter-tree");
 const drawBoxButton=$("#draw-box");
+const treeTitle=$(".intro h1");
 if(stageHost){
   let corner, taps=0, lastTap=-Infinity;
   document.addEventListener("click",event=>{
-    const side=event.clientY<=32 && !event.target.closest("a,button")
+    const side=welcome.hidden && !guide.open && !prize.open &&
+      event.clientY<=32 && !event.target.closest("a,button")
       ? event.clientX<=36 ? "camera" : event.clientX>=innerWidth-36 ? "sausage" : null
       : null;
     const now=performance.now();
@@ -931,9 +933,13 @@ enterTree.onclick=()=>{
   primeAudio();
   welcome.hidden=true;
   cameraStartHint.hidden=false;
+  stageScene.fold();
+  treeTitle.focus({preventScroll:true});
   syncMusic();
-  drawBoxButton.focus();
   if(!hasSeenGuide()) showGuide();
+  const warmUp=()=>prepareHandTracking().catch(()=>{});
+  if(window.requestIdleCallback) window.requestIdleCallback(warmUp,{timeout:1500});
+  else setTimeout(warmUp,250);
 };
 $("#show-gestures").onclick=showGuide;
 $("#guide-draw").onclick=()=>{
@@ -945,6 +951,11 @@ $("#show-puzzles").onclick=()=>{
   if(openPrize({type:"album",title:"拼图册"})) showPuzzleIndex();
 };
 drawBoxButton.onclick=stageScene.openAny;
+for(const drawButton of [drawBoxButton,$("#guide-draw")]){
+  drawButton.addEventListener("keydown",event=>{
+    if(event.repeat && event.key==="Enter") event.preventDefault();
+  });
+}
 function closeDialog(dialog){
   if(dialog===prize && round?.busy) return false;
   dialog.close();
@@ -964,6 +975,14 @@ prize.addEventListener("close",()=>{
   }
   release(round);
   animateUpgrade();
+});
+window.addEventListener("pageshow",event=>{
+  if(!event.persisted || !welcome.hidden) return;
+  nextTestBox=undefined;
+  if(guide.open) guide.close();
+  if(prize.open) closeDialog(prize);
+  stageScene.fold();
+  if(!prize.open) treeTitle.focus({preventScroll:true});
 });
 
 function handleHand(data){

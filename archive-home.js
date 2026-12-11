@@ -79,7 +79,7 @@ function startArchive() {
 
   async function loadRecords() {
     try {
-      const response = await fetch(new URL("./assets/home-archive/records.json", current));
+      const response = await fetch(new URL("./assets/home-archive/records.json?v=2", current));
       if (!response.ok) throw new Error("Records unavailable");
       records = await response.json();
       if (!Array.isArray(records) || !records.length) throw new Error("No records");

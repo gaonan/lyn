@@ -1,5 +1,33 @@
 const visionRoot = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
 const handModel = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+let visionAssets, detectorTask;
+
+export function prepareHandTracking() {
+  visionAssets ??= Promise.all([
+    import(visionRoot+"/vision_bundle.mjs"),
+    fetch(handModel).then(response=>{
+      if(!response.ok) throw new Error("Hand model unavailable");
+      return response.arrayBuffer();
+    }),
+  ]).catch(error=>{
+    visionAssets=undefined;
+    throw error;
+  });
+  return visionAssets;
+}
+
+function loadHandDetector() {
+  detectorTask ??= prepareHandTracking().then(async ([{FilesetResolver,HandLandmarker},model])=>{
+    const wasm=await FilesetResolver.forVisionTasks(visionRoot+"/wasm");
+    return HandLandmarker.createFromOptions(wasm,{
+      baseOptions:{modelAssetBuffer:new Uint8Array(model)},runningMode:"VIDEO",numHands:1,
+    });
+  }).catch(error=>{
+    detectorTask=undefined;
+    throw error;
+  });
+  return detectorTask;
+}
 const fingers = [8,12,16,20];
 const handPaths = [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],
   [9,13,14,15,16],[13,17,18,19,20],[17,0]];
@@ -14,7 +42,7 @@ function segmentDistance(point,start,end,aspect) {
 export function connectHand(button, preview, status, onHand, onLowLight) {
   const video=preview.querySelector("video"), canvas=preview.querySelector("canvas");
   const context=canvas.getContext("2d");
-  let generation=0, opening=false, stream, detector, resources, frame, lastTime=0, lastFrame=-1;
+  let generation=0, opening=false, stream, detector, frame, lastTime=0, lastFrame=-1;
   let pinched=false, position, lastSeen=-Infinity, pinchFrames=0;
   let lastPose, poseFrames=0, pinchReady=false;
   const lightCanvas=document.createElement("canvas");
@@ -193,7 +221,10 @@ export function connectHand(button, preview, status, onHand, onLowLight) {
     const ticket=++generation;
     opening=true;
     button.textContent="取消开启";
-    status.textContent="正在开启摄像头并加载手势识别…";
+    status.textContent="正在开启摄像头…";
+    const tracking=loadHandDetector();
+    // Hardware permission can stay pending while the recognition assets finish loading.
+    tracking.catch(()=>{});
     try {
       const camera=await navigator.mediaDevices.getUserMedia({
         audio:false,video:{facingMode:"user",width:{ideal:480},height:{ideal:360},frameRate:{ideal:20}},
@@ -206,14 +237,10 @@ export function connectHand(button, preview, status, onHand, onLowLight) {
       opening=false;
       preview.hidden=false;
       button.textContent="关闭手势";
-      resources??=import(visionRoot+"/vision_bundle.mjs").then(async ({FilesetResolver,HandLandmarker})=>{
-        const wasm=await FilesetResolver.forVisionTasks(visionRoot+"/wasm");
-        return HandLandmarker.createFromOptions(wasm,{
-          baseOptions:{modelAssetPath:handModel},runningMode:"VIDEO",numHands:1,
-        });
-      }).catch(error=>{ resources=undefined; throw error; });
-      detector=await resources;
+      status.textContent="摄像头已开启，正在加载手势识别…";
+      const activeDetector=await tracking;
       if (ticket!==generation) return;
+      detector=activeDetector;
       status.textContent="张掌散开 · 握拳聚拢 · 食指停留摘下";
       lastFrame=-1;
       frame=requestAnimationFrame(update);

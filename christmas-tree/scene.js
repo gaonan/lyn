@@ -490,7 +490,9 @@ export function createTree({host, stage, onOpen, isBlocked, cameraActive, status
     const key=event.key;
     if (key===" ") disperse(!dispersed);
     else if (key==="ArrowLeft" || key==="ArrowRight") turn(key==="ArrowLeft" ? -.35 : .35);
-    else if (key==="Enter") onOpen(list[keyboardIndex] ?? list[0]);
+    else if (key==="Enter") {
+      if (!event.repeat) onOpen(list[keyboardIndex] ?? list[0]);
+    }
     else if (key==="ArrowDown" || key==="ArrowUp") {
       const direction=key==="ArrowDown" ? 1 : -1;
       if (keyboardIndex<0 && direction<0) keyboardIndex=0;
